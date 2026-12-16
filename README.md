@@ -2,14 +2,14 @@
 
 **Query and visualize your MonetDB data directly in Grafana**
 
-The MonetDB datasource plugin brings [MonetDB](https://www.monetdb.org/) and 
+The MonetDB data source plugin brings [MonetDB](https://www.monetdb.org/) and 
 [Grafana](https://grafana.com/) together, 
 allowing you to query MonetDB databases, explore results, build dashboards and 
 create alerts based on your data.
 
 Whether you are monitoring database activity, analysing application data or 
 building operational dashboards, this plugin provides a straightforward way to 
-use MonetDB as a datasource in Grafana.
+use MonetDB as a data source in Grafana.
 
 The plugin was originally developed and maintained by Dataspex and is open to 
 contributions from the MonetDB and Grafana communities.
@@ -17,7 +17,7 @@ contributions from the MonetDB and Grafana communities.
 
 ## Features
 
-The MonetDB datasource provides the following functionality:
+The MonetDB data source provides the following functionality:
 
 - **SQL query editor** – Write and execute native MonetDB SQL queries directly from Grafana
 - **Dashboard visualizations** – Use query results to create Grafana panels and dashboards
@@ -25,9 +25,9 @@ The MonetDB datasource provides the following functionality:
 - **Dashboard variables** – Create query-based dashboard variables using SQL queries
 - **Alerting** – Use MonetDB queries as the basis for Grafana-managed alert rules
 - **Multiple queries** – Execute multiple SQL queries within a single Grafana request
-- **Connection health checks** – Verify datasource connectivity directly from Grafana
+- **Connection health checks** – Verify data source connectivity directly from Grafana
 
-The plugin uses the official [MonetDB](https://github.com/MonetDB/MonetDB-Go) Go driver to 
+The plugin uses the official [MonetDB-Go driver](https://github.com/MonetDB/MonetDB-Go) to 
 communicate with MonetDB.
 
 ## Requirements
@@ -41,21 +41,21 @@ communicate with MonetDB.
 
 ### Grafana plugin catalogue
 
-The MonetDB datasource is available through the Grafana plugin catalogue.
+The MonetDB data source is available through the Grafana plugin catalogue.
 
 Search for **MonetDB** under Connections > Data sources and install the plugin.
 
 Alternatively, install it from the command line:
 
 ```bash
-grafana-cli plugins install dataspex-monetdb-datasource
+grafana-cli plugins install dataspex-monetdb-data source
 ```
 
 Restart Grafana after installation if necessary.
 
-### Configure the datasource
+### Configure the data source
 
-After installation, add a new MonetDB datasource and provide the 
+After installation, add a new MonetDB data source and provide the 
 connection details:
 
 | Setting | Description | Default |
@@ -135,9 +135,9 @@ the MonetDB plugin.
 Clone the repository:
 
 ```bash
-git clone https://github.com/dataspex/dataspex-monetdb-grafana-datasource.git
+git clone https://github.com/dataspex/dataspex-monetdb-grafana-data source.git
 
-cd dataspex-monetdb-grafana-datasource
+cd dataspex-monetdb-grafana-data source
 ```
 
 Build the Go backend:
@@ -166,7 +166,7 @@ npm run server
 
 The Docker Compose environment starts three containers:
 
-- Grafana, with the MonetDB datasource plugin.
+- Grafana, with the MonetDB data source plugin.
 - MonetDB, providing a database for development and testing.
 - A dataset container, which prepares example data.
 
@@ -174,7 +174,7 @@ The database container is the latest version of the
 MonetDB container image 
 from [dockerhub](https://hub.docker.com/r/monetdb/monetdb). 
 To connect to the database, use the default settings for MonetDB. 
-See the example [datasource](/provisioning/datasources/monetdb.yaml) 
+See the example [data source](/provisioning/data sources/monetdb.yaml) 
 for the values.
 
 You can login to the running MonetDB instance by opening a shell in 
@@ -183,7 +183,7 @@ First, find the `CONTAINER_ID` by running `docker ps`.
 Then connect to that container and run `mclient`, the monetdb client tool:
 
 ```bash
-user@localhost:~/git/dataspex-monetdb-grafana-datasource $ docker exec -it CONTAINER_ID /bin/bash
+user@localhost:~/git/dataspex-monetdb-grafana-data source $ docker exec -it CONTAINER_ID /bin/bash
 [monetdb@74bccc25e6d3 /]$ mclient -d monetdb -u monetdb 
 password:
 Welcome to mclient, the MonetDB/SQL interactive terminal (Dec2025-SP5)
@@ -210,7 +210,7 @@ sql>
 ```
 
 Once the services are running, open Grafana in your browser and 
-configure the MonetDB datasource.
+configure the MonetDB data source.
 
 See the Docker Compose configuration and provisioning directory for 
 additional details and examples.
@@ -234,13 +234,13 @@ When you select "MonetDB" you wil be presented with the "Readme":
 You can find the configured data sources in the "Connections" menu
 under Data sources:
 
-![Data sources](/img/connections-datasources.png)
+![Data sources](/img/connections-data sources.png)
 
 When selecting the MonetDB Data source, the settings page opens.
 The defaults will do, but here you can change the configuration.
 When done, click the "Save & test" button which
 should tell the Data source is working:
-![Settings](/img/connections-datasources-settings.png)
+![Settings](/img/connections-data sources-settings.png)
 
 You can find the defined test dashboards in the "Dashboards" menu:
 
@@ -255,8 +255,8 @@ with the time series panel with the test data.
 #### Testing example
 
 The "provisioning" directory contains an example dasboard with 
-the related datasource and plugin definition to illustrate how to 
-use this datasource plugin. 
+the related data source and plugin definition to illustrate how to 
+use this data source plugin. 
 It uses data from a table called `dataset`. 
 This table contains a timeseries for the period of one hour, 
 ending at the moment the dataset was created. 
@@ -286,7 +286,7 @@ There are many opportunities to contribute, including:
 
 **Interested in helping?**
 
-1. Browse the [GitHub repository](https://github.com/dataspex/dataspex-monetdb-grafana-datasource).
+1. Browse the [GitHub repository](https://github.com/dataspex/dataspex-monetdb-grafana-data source).
 2. Check the existing issues or open a new issue describing a problem or feature request.
 3. Fork the repository and submit a pull request.
 4. Share your experience and ideas with the community.
