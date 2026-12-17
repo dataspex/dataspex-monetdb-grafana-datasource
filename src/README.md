@@ -1,9 +1,11 @@
-# MonetDB
+# MonetDB Data Source Plugin for Grafana
 
-## MonetDB datasource plugin for Grafana
+The MonetDB data source plugin allows you to connect to a MonetDB database instance, 
+to query and visualize data in the Grafana ecosystem.
 
-The MonetDB datasource plugin allows you to connect to a MonetDB database instance, to query the data and visualize it in a grafana dashboard.
+## Adding the data source
 
-## Adding the datasource
-
-Go to home menu, then select connections. Here you will see the Datasource options. Enter "MonetDB" in the search box and add it. Then enter the connection setting for your database instance.
+Go to home menu, then select Connections. 
+Here you will see the Data sources options. 
+Enter "MonetDB" in the search box and add it. 
+Then enter the connection settings for your database instance.
