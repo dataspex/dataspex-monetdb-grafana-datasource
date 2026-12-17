@@ -17,10 +17,21 @@ jobs:
       run: npm ci
     - name: Build plugin
       run: npm run build
+    - name: Check plugin build output
+      run: |
+        echo "Plugin build output:"
+        ls -la dist/
+        echo "Plugin manifest:"
+        cat dist/plugin.json
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
     - name: Start Grafana
       run: docker compose up --build -d
+    - name: Inspect Grafana plugin directory
+      run: |
+        docker compose ps -a
+        docker compose run --rm --no-deps --entrypoint sh grafana \
+          -c 'ls -la /var/lib/grafana/plugins/dataspex-monetdb-datasource'
     - name: Wait for Grafana
       run: |
         for i in {1..60}; do
