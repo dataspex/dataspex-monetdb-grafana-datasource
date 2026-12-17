@@ -1,0 +1,63 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Build plugin
+      run: npm run build
+    - name: Check plugin build output
+      run: |
+        echo "Plugin build output:"
+        ls -la dist/
+        echo "Plugin manifest:"
+        cat dist/plugin.json
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Start Grafana
+      run: docker compose up --build -d
+    - name: Inspect Grafana plugin directory
+      run: |
+        docker compose ps -a
+        docker compose run --rm --no-deps --entrypoint sh grafana \
+          -c 'ls -la /var/lib/grafana/plugins/dataspex-monetdb-datasource'
+    - name: Wait for Grafana
+      run: |
+        for i in {1..60}; do
+          if curl -fsS http://localhost:3000/api/health >/dev/null; then
+            echo "Grafana is ready"
+            exit 0
+          fi
+          sleep 2
+        done
+
+        echo "Grafana failed to start"
+        docker compose ps -a
+        docker compose logs
+        exit 1
+    - name: Run Playwright tests
+      run: npx playwright test
+    - uses: actions/upload-artifact@v7
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30
+    - name: Show Docker Compose logs
+      if: always()
+      run: docker compose logs
+
+    - name: Stop Docker Compose
+      if: always()
+      run: docker compose down
