@@ -27,6 +27,8 @@ jobs:
       run: npx playwright install --with-deps
     - name: Start Grafana
       run: docker compose up --build -d
+      env:
+        DEVELOPMENT: "false"
     - name: Inspect Grafana plugin directory
       run: |
         docker compose ps -a

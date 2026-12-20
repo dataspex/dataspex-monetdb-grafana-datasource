@@ -20,9 +20,9 @@ services:
     cap_add:
       - SYS_PTRACE
     volumes:
-      - ./dist:/var/lib/grafana/plugins/dataspex-monetdb-datasource
-      - ./provisioning:/etc/grafana/provisioning
-      - .:/root/dataspex-monetdb-datasource
+      - ../dist:/var/lib/grafana/plugins/dataspex-monetdb-datasource
+      - ../provisioning:/etc/grafana/provisioning
+      - ..:/root/dataspex-monetdb-datasource
 
     environment:
       NODE_ENV: development

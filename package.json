@@ -11,7 +11,7 @@
     "lint": "eslint --cache .",
     "lint:fix": "npm run lint -- --fix && prettier --write --list-different .",
     "e2e": "playwright test",
-    "server": "docker compose up --build",
+    "server": "docker compose up --build -d",
     "sign": "sign-plugin"
   },
   "author": "Dataspex",
@@ -70,18 +70,22 @@
     "webpack-virtual-modules": "^0.6.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "dependencies": {
     "@emotion/css": "11.10.6",
-    "@grafana/data": "^13.2.0",
-    "@grafana/i18n": "^13.2.0",
-    "@grafana/runtime": "^13.2.0",
-    "@grafana/schema": "^13.2.0",
-    "@grafana/ui": "^13.2.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "@grafana/data": "13.2.0",
+    "@grafana/i18n": "13.2.0",
+    "@grafana/runtime": "13.2.0",
+    "@grafana/schema": "13.2.0",
+    "@grafana/ui": "13.2.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "tslib": "2.5.3"
   },
-  "packageManager": "npm@10.2.3"
+  "packageManager": "npm@12.2.3",
+  "allowScripts": {
+    "@swc/core@1.16.32": true,
+    "@parcel/watcher@2.6.0": true
+  }
 }
