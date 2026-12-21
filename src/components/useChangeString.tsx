@@ -10,15 +10,10 @@ export function useChangeString(props: EditorProps, options: ChangeOptions<MyQue
 
   return useCallback(
     (value: string) => {
-      if (!value) {
-        return;
-      }
-
       onChange({
         ...query,
         [propertyName]: value,
       });
-
     },
     [onChange, query, propertyName]
   );

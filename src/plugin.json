@@ -5,6 +5,7 @@
   "id": "dataspex-monetdb-datasource",
   "metrics": true,
   "backend": true,
+  "alerting": true,
   "executable": "gpx_monetdb",
   "info": {
     "description": "Grafana plugin for MonetDB",
@@ -22,7 +23,7 @@
     "updated": "%TODAY%"
   },
   "dependencies": {
-    "grafanaDependency": ">=10.0.3",
+    "grafanaDependency": ">=13.2.0",
     "plugins": []
   }
 }
