@@ -135,9 +135,9 @@ the MonetDB plugin.
 Clone the repository:
 
 ```bash
-git clone https://github.com/dataspex/dataspex-monetdb-grafana-data source.git
+git clone https://github.com/dataspex/dataspex-monetdb-grafana-datasource.git
 
-cd dataspex-monetdb-grafana-data source
+cd dataspex-monetdb-grafana-datasource
 ```
 
 Build the Go backend:
@@ -234,13 +234,13 @@ When you select "MonetDB" you wil be presented with the "Readme":
 You can find the configured data sources in the "Connections" menu
 under Data sources:
 
-![Data sources](/img/connections-data sources.png)
+![Data sources](/img/connections-datasources.png)
 
 When selecting the MonetDB Data source, the settings page opens.
 The defaults will do, but here you can change the configuration.
 When done, click the "Save & test" button which
 should tell the Data source is working:
-![Settings](/img/connections-data sources-settings.png)
+![Settings](/img/connections-datasources-settings.png)
 
 You can find the defined test dashboards in the "Dashboards" menu:
 
