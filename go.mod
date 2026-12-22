@@ -1,6 +1,6 @@
 module github.com/dataspex/dataspex-monetdb-grafana-datasource
 
-go 1.27.5
+go 1.27.4
 
 require (
 	github.com/MonetDB/MonetDB-Go/v2 v2.0.2
